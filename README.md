@@ -1,2 +1,93 @@
-# emotion_app
-Facial emotion recognition · EfficientNetV2B0 · TensorFlow 2.10.1 · Streamlit · 7 classes
+# 🎭 Застосунок розпізнавання емоцій на обличчі
+
+Веб-застосунок на базі **Streamlit 1.11.0** для автоматичного визначення
+емоційного стану людини за фотографією обличчя. Використовує попередньо
+навчену модель **EfficientNetV2B0** (TensorFlow 2.10.1), що розрізняє
+7 емоцій: `angry`, `disgust`, `fear`, `happy`, `neutral`, `sad`, `surprise`.
+
+---
+
+## Системні вимоги
+
+| Компонент | Версія |
+|-----------|--------|
+| ОС | Windows 10 (64-bit) |
+| Python | 3.10.x |
+| CUDA | 11.2 *(опційно, для GPU)* |
+| cuDNN | 8.1 *(опційно, для GPU)* |
+
+---
+
+## Структура проєкту
+
+```
+emotion_app/
+├── app.py               # головний файл застосунку
+├── best_model.h5        # найкращий checkpoint (ModelCheckpoint)
+├── requirements.txt     # залежності
+└── README.md            # ця інструкція
+```
+
+> **Важливо.** Файл `best_model.h5` має бути розміщений у кореневій папці
+> застосунку поряд із `app.py`. Без нього застосунок виведе повідомлення
+> про помилку і не виконає передбачення.
+
+---
+
+## Встановлення
+
+### 1. Клонування репозиторію
+
+```powershell
+git clone https://github.com/Yaprimi/emotion_app.git
+cd emotion_app
+```
+
+### 2. Створення та активація віртуального середовища
+
+```powershell
+python -m venv venv310
+venv310\Scripts\activate
+```
+
+### 3. Встановлення залежностей
+
+```powershell
+pip install -r requirements.txt
+```
+
+> **Примітка щодо altair.**
+> Streamlit 1.11.0 вимагає `altair>=4,<5`. Якщо у середовищі вже
+> встановлено altair 5.x (що призводить до помилки
+> `ModuleNotFoundError: No module named 'altair.vegalite.v4'`),
+> виконайте примусове переінсталювання:
+>
+> ```powershell
+> pip install "altair>=4.0,<5" "streamlit==1.11.0" --force-reinstall
+> ```
+
+---
+
+## Запуск
+
+```powershell
+streamlit run app.py
+```
+
+Після запуску браузер автоматично відкриється за адресою:
+
+```
+http://localhost:8501
+```
+
+Якщо автоматичне відкриття не відбулося — введіть адресу вручну.
+
+---
+
+## Як використовувати
+
+1. Відкрийте браузер за адресою `http://localhost:8501`
+2. Натисніть **Browse files** або перетягніть фото обличчя у зону завантаження
+3. Перегляньте результат: виявлену емоцію, рівень впевненості, графік та топ-3
+
+---

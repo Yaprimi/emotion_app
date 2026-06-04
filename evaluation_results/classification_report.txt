@@ -1,0 +1,17 @@
+EfficientNetV2B0 / FER2013 — Класифікаційний звіт
+TF 2.10.1 | sklearn | Windows 10 | Python 3.10
+Зображень: 7178 | Класів: 7
+
+              precision    recall  f1-score   support
+
+       angry     0.5341    0.5063    0.5198       958
+     disgust     0.6000    0.6216    0.6106       111
+        fear     0.5066    0.3740    0.4303      1024
+       happy     0.8045    0.8027    0.8036      1774
+     neutral     0.5177    0.6302    0.5684      1233
+         sad     0.5009    0.4619    0.4806      1247
+    surprise     0.6708    0.7894    0.7253       831
+
+    accuracy                         0.6088      7178
+   macro avg     0.5907    0.5980    0.5912      7178
+weighted avg     0.6053    0.6088    0.6039      7178
